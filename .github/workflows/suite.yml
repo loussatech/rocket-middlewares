@@ -37,8 +37,8 @@ jobs:
         run: |
           # Same branch as rocket-middlewares when the brick has it, main otherwise.
           for repo in rocket-auth rocket-print rocket-cloud rocket-mailer rocket-doc-fusion rocket-dispatch; do
-            url="https://github.com/fayouz/$repo.git"
-            case "$repo" in rocket-dispatch) url="https://x-access-token:${PRIVATE_TOKEN}@github.com/fayouz/$repo.git" ;; esac
+            url="https://github.com/loussatech/$repo.git"
+            case "$repo" in rocket-dispatch) url="https://x-access-token:${PRIVATE_TOKEN}@github.com/loussatech/$repo.git" ;; esac
             if git ls-remote --exit-code --heads "$url" "refs/heads/$BRANCH" >/dev/null 2>&1; then
               ref="$BRANCH"
             else
@@ -53,32 +53,32 @@ jobs:
           path: rocket-middlewares
       - uses: actions/checkout@v4
         with:
-          repository: fayouz/rocket-auth
+          repository: loussatech/rocket-auth
           ref: ${{ steps.refs.outputs.auth }}
           path: rocket-auth
       - uses: actions/checkout@v4
         with:
-          repository: fayouz/rocket-print
+          repository: loussatech/rocket-print
           ref: ${{ steps.refs.outputs.print }}
           path: rocket-print
       - uses: actions/checkout@v4
         with:
-          repository: fayouz/rocket-cloud
+          repository: loussatech/rocket-cloud
           ref: ${{ steps.refs.outputs.cloud }}
           path: rocket-cloud
       - uses: actions/checkout@v4
         with:
-          repository: fayouz/rocket-mailer
+          repository: loussatech/rocket-mailer
           ref: ${{ steps.refs.outputs.mailer }}
           path: rocket-mailer
       - uses: actions/checkout@v4
         with:
-          repository: fayouz/rocket-doc-fusion
+          repository: loussatech/rocket-doc-fusion
           ref: ${{ steps.refs.outputs.doc_fusion }}
           path: rocket-doc-fusion
       - uses: actions/checkout@v4
         with:
-          repository: fayouz/rocket-dispatch
+          repository: loussatech/rocket-dispatch
           ref: ${{ steps.refs.outputs.dispatch }}
           path: rocket-dispatch
           # Private repository: fine-grained token (Contents: read on rocket-dispatch), secret of rocket-middlewares

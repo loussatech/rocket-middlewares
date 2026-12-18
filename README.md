@@ -2,7 +2,7 @@
 
 Environnement intégré de la suite Rocket, et chaque brique seule.
 
-Rocket Auth (fournisseur d'identité), Rocket Print, Rocket Cloud, Rocket Mailer, Rocket Doc Fusion (avec ONLYOFFICE Docs) et Rocket Dispatch démarrés ensemble, **en mode suite** (voir « Modes autonome et suite » dans le [README de rocket-core](https://github.com/fayouz/rocket-core#modes-autonome-et-suite)) : on se connecte à une application par Rocket Auth, on passe à une autre par le sélecteur d'applications sans se reconnecter, et la déconnexion met fin à la session Rocket Auth.
+Rocket Auth (fournisseur d'identité), Rocket Print, Rocket Cloud, Rocket Mailer, Rocket Doc Fusion (avec ONLYOFFICE Docs) et Rocket Dispatch démarrés ensemble, **en mode suite** (voir « Modes autonome et suite » dans le [README de rocket-core](https://github.com/loussatech/rocket-core#modes-autonome-et-suite)) : on se connecte à une application par Rocket Auth, on passe à une autre par le sélecteur d'applications sans se reconnecter, et la déconnexion met fin à la session Rocket Auth.
 
 Les images sont construites à partir des dépôts des briques, avec leurs propres Dockerfiles : l'environnement teste les briques telles qu'elles sont. Le workflow GitHub Actions `Suite` ([`.github/workflows/suite.yml`](.github/workflows/suite.yml)) le démarre et y joue le scénario complet dans un navigateur ([`e2e/suite.spec.js`](e2e/suite.spec.js)).
 
@@ -11,11 +11,11 @@ Les images sont construites à partir des dépôts des briques, avec leurs propr
 Pré-requis : Docker avec Compose v2.24 ou plus récent, et les dépôts clonés côte à côte, sur la même branche :
 
 ```bash
-git clone https://github.com/fayouz/rocket-middlewares.git
-git clone https://github.com/fayouz/rocket-auth.git
-git clone https://github.com/fayouz/rocket-print.git
-git clone https://github.com/fayouz/rocket-cloud.git
-git clone https://github.com/fayouz/rocket-mailer.git
+git clone https://github.com/loussatech/rocket-middlewares.git
+git clone https://github.com/loussatech/rocket-auth.git
+git clone https://github.com/loussatech/rocket-print.git
+git clone https://github.com/loussatech/rocket-cloud.git
+git clone https://github.com/loussatech/rocket-mailer.git
 
 cd rocket-middlewares
 docker compose up --build

@@ -65,7 +65,7 @@
   "customizations": {
     "codespaces": {
       "repositories": {
-        "fayouz/rocket-dispatch": {
+        "loussatech/rocket-dispatch": {
           "permissions": {
             "contents": "read"
           }
